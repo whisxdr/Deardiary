@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { SplashScreen } from '@/components/splash/SplashScreen';
 import { AppRouter } from './router';
 import { Providers } from './providers';
@@ -18,6 +19,7 @@ export function App() {
     <Providers>
       <AppRouter />
       {showSplash ? <SplashScreen onComplete={hideSplash} oncePerSession /> : null}
+      <SpeedInsights />
     </Providers>
   );
 }
