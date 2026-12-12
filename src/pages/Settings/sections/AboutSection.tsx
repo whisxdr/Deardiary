@@ -1,15 +1,17 @@
 import { useMemo } from 'react';
 import { APP_CONFIG } from '@/constants';
-import { useEntryStore } from '@/store';
+import { useEntryStore, useSettingsStore } from '@/store';
 import { estimateUsage } from '@/lib/storage';
 import { formatBytes, formatCount } from '@/lib';
 
 /** About section: version, storage usage and credits. */
 export function AboutSection() {
   const entries = useEntryStore((state) => state.entries);
+  const settings = useSettingsStore((state) => state.settings);
 
-  // Scans every stored key, so run once per entry-count change rather than per render.
-  const usageLabel = useMemo(() => formatBytes(estimateUsage()), [entries.length]);
+  // Scans every stored key, so run once per write rather than per render. Settings are a
+  // dependency too: toggling a theme changes the stored size without changing the count.
+  const usageLabel = useMemo(() => formatBytes(estimateUsage()), [entries, settings]);
 
   return (
     <section aria-labelledby="about-heading" className="flex flex-col gap-3">

@@ -36,7 +36,9 @@ export function useDataActions() {
     const importedIds = new Set(result.entries.map((entry) => entry.id));
     const merged: Entry[] = [...current.filter((entry) => !importedIds.has(entry.id)), ...result.entries];
     const saved = replaceEntries(merged);
-    if (result.settings) useSettingsStore.getState().update(result.settings);
+    // Settings ride along only when the entries persisted: a refused write must not leave
+    // the user with imported preferences and their old diary.
+    if (saved && result.settings) useSettingsStore.getState().update(result.settings);
     reportWrite(saved, result.message, STORAGE_FULL);
   }, []);
 
