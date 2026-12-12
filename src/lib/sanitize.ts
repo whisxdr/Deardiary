@@ -61,7 +61,9 @@ export function isSafeImageSrc(src: string): boolean {
  * what the editor actually writes.
  *
  * Installed on first use rather than at module load: the pure-Node test harness imports
- * this module without a DOM, and DOMPurify exposes no hooks in that environment.
+ * this module without a DOM, and DOMPurify exposes no hooks in that environment. Once
+ * installed it is process-global, so every later `sanitize()` call in the app goes
+ * through it; keep new sanitize callers aware of that.
  */
 let attributeHookInstalled = false;
 
