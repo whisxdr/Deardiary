@@ -4,6 +4,10 @@
   "version": "1.0.0",
   "type": "module",
   "description": "DearDiary - an immersive digital diary that feels like an old leather-bound book.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
   "sideEffects": [
     "**/*.css",
     "**/styles/**"

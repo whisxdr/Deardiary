@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { SplashScreen } from '@/components/splash/SplashScreen';
 import { AppRouter } from './router';
 import { Providers } from './providers';
@@ -12,11 +12,21 @@ import { Providers } from './providers';
  */
 export function App() {
   const [showSplash, setShowSplash] = useState(true);
+  const contentRef = useRef<HTMLDivElement>(null);
   const hideSplash = useCallback(() => setShowSplash(false), []);
+
+  // The opening covers the app, so everything under it must be inert: the Skip button is
+  // the only focusable control until the splash hands over. Without this a keyboard user
+  // can Tab into a header and a page that are not visible yet.
+  useEffect(() => {
+    contentRef.current?.toggleAttribute('inert', showSplash);
+  }, [showSplash]);
 
   return (
     <Providers>
-      <AppRouter />
+      <div ref={contentRef}>
+        <AppRouter />
+      </div>
       {showSplash ? <SplashScreen onComplete={hideSplash} oncePerSession /> : null}
     </Providers>
   );

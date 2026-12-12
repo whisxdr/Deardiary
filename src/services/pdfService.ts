@@ -69,7 +69,9 @@ export async function exportEntryAsPdf(entry: Entry): Promise<void> {
   document.body.appendChild(page);
 
   try {
-    const canvas = await html2canvas(page, { scale: 2, backgroundColor: PAGE_BACKGROUND });
+    // useCORS asks cross-origin images for permission to be drawn. Without it a remote
+    // image taints the canvas and `toDataURL` throws, failing the whole export.
+    const canvas = await html2canvas(page, { scale: 2, backgroundColor: PAGE_BACKGROUND, useCORS: true });
     const pdf = new jsPDF({ unit: 'pt', format: 'a4' });
     const width = pdf.internal.pageSize.getWidth();
     const height = pdf.internal.pageSize.getHeight();

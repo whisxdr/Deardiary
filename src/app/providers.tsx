@@ -9,6 +9,7 @@ import { ErrorBoundary } from '@/components/common';
 import { SPEED_INSIGHTS_ENABLED } from '@/constants';
 import { useEntryStore, useSettingsStore } from '@/store';
 import { useBackupReminder } from '@/hooks/useBackupReminder';
+import { useStorageSync } from '@/hooks/useStorageSync';
 import { useStorageWarning } from '@/hooks/useStorageWarning';
 import { redactMeasureUrl } from '@/utils/url';
 
@@ -34,6 +35,8 @@ export function Providers({ children }: ProvidersProps) {
   useStorageWarning();
   // Same reasoning for the backup nudge: it is about the whole diary, not one page.
   useBackupReminder();
+  // Another tab's write is the one change this tab cannot see on its own.
+  useStorageSync();
   // Two gates: the build must allow measuring, and the user must have opted in.
   const shareDiagnostics = useSettingsStore((state) => state.settings.privacy.shareDiagnostics);
 

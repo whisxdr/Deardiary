@@ -8,10 +8,16 @@ export interface EmptyStateProps {
   illustration?: ReactNode;
   action?: ReactNode;
   className?: string;
+  /**
+   * Heading level for the title. Defaults to h2 because most empty states sit under a
+   * page h1; a screen shown as the whole page (a missing entry) passes h1.
+   */
+  titleAs?: 'h1' | 'h2';
 }
 
 /** Illustrated empty placeholder used by the dashboard, calendar and stats pages. */
-export function EmptyState({ title, description, illustration, action, className }: EmptyStateProps) {
+export function EmptyState({ title, description, illustration, action, className, titleAs = 'h2' }: EmptyStateProps) {
+  const titleClass = 'font-display text-lg text-primary-700 dark:text-primary-100';
   return (
     <div
       className={cn(
@@ -23,7 +29,11 @@ export function EmptyState({ title, description, illustration, action, className
       {illustration ? <div className="max-w-full">{illustration}</div> : null}
       {/* h2 rather than h3: an empty dashboard is h1 then this, and a skipped level is a
           heading-order failure for screen readers. */}
-      <h2 className="font-display text-lg text-primary-700 dark:text-primary-100">{title}</h2>
+      {titleAs === 'h1' ? (
+        <h1 className={titleClass}>{title}</h1>
+      ) : (
+        <h2 className={titleClass}>{title}</h2>
+      )}
       <p className="max-w-sm font-body text-sm text-primary-500 dark:text-primary-300">{description}</p>
       {action ? <div className="mt-1">{action}</div> : null}
     </div>

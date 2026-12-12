@@ -40,6 +40,42 @@ const ALLOWED_URI_REGEXP = /^(?:https?|mailto|tel|data:image\/)/i;
 /** `target` and `rel` hold non-URL values, so they are exempt from `ALLOWED_URI_REGEXP`. */
 const URI_SAFE_ATTR = ['target', 'rel'];
 
+/** Links may only point at a page or a known scheme; `data:` is never a link. */
+const SAFE_HREF = /^(?:https?|mailto|tel):/i;
+
+/**
+ * Image sources the app can display: remote http(s) images and inline raster data URLs.
+ *
+ * Exported because the backup import validates `entry.images` with the same rule. SVG is
+ * excluded on purpose: an `image/svg+xml` document can carry script when opened directly.
+ */
+export function isSafeImageSrc(src: string): boolean {
+  return /^(?:https?:\/\/|data:image\/(?:png|jpe?g|webp|gif);base64,)/i.test(src);
+}
+
+/**
+ * Attribute-level allowlist, applied after the tag and scheme checks.
+ *
+ * `ALLOWED_URI_REGEXP` is one regex for every URL attribute, so `data:image/` was accepted
+ * in `href` and any image subtype was accepted in `src`. This narrows each attribute to
+ * what the editor actually writes.
+ *
+ * Installed on first use rather than at module load: the pure-Node test harness imports
+ * this module without a DOM, and DOMPurify exposes no hooks in that environment. Once
+ * installed it is process-global, so every later `sanitize()` call in the app goes
+ * through it; keep new sanitize callers aware of that.
+ */
+let attributeHookInstalled = false;
+
+function installAttributeHook(): void {
+  if (attributeHookInstalled || typeof DOMPurify.addHook !== 'function') return;
+  attributeHookInstalled = true;
+  DOMPurify.addHook('uponSanitizeAttribute', (_node, data) => {
+    if (data.attrName === 'href' && !SAFE_HREF.test(data.attrValue)) data.keepAttr = false;
+    if (data.attrName === 'src' && !isSafeImageSrc(data.attrValue)) data.keepAttr = false;
+  });
+}
+
 /**
  * Sanitizes entry HTML.
  *
@@ -54,6 +90,7 @@ const URI_SAFE_ATTR = ['target', 'rel'];
  */
 export function sanitizeEntryHtml(html: string): string {
   if (!html) return '';
+  installAttributeHook();
   const clean = DOMPurify.sanitize(html, {
     ALLOWED_TAGS,
     ALLOWED_ATTR,

@@ -71,10 +71,13 @@ const WRITE_ENTRY_PREFIX = WRITE_ENTRY_PATTERN.replace(':id', '');
  * The reader builds its title from the entry's own name, so it is left alone here.
  */
 function documentTitle(pathname: string): string | null {
-  if (pathname.startsWith(READER_PREFIX)) return null;
-  if (pathname === ROUTES.home) return `${APP_CONFIG.name} — ${APP_CONFIG.tagline}`;
-  if (pathname.startsWith(WRITE_ENTRY_PREFIX)) return `Edit entry — ${APP_CONFIG.name}`;
-  const page = PAGE_TITLES[pathname];
+  // React Router treats a trailing slash as the same route, so the title must too:
+  // `/write/` is the new-entry page, not the edit page its prefix suggests.
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  if (path.startsWith(READER_PREFIX)) return null;
+  if (path === ROUTES.home) return `${APP_CONFIG.name} — ${APP_CONFIG.tagline}`;
+  if (path.startsWith(WRITE_ENTRY_PREFIX)) return `Edit entry — ${APP_CONFIG.name}`;
+  const page = PAGE_TITLES[path];
   return page ? `${page} — ${APP_CONFIG.name}` : `Page not found — ${APP_CONFIG.name}`;
 }
 

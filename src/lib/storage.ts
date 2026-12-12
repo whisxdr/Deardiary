@@ -108,12 +108,19 @@ export function hasKey(key: string): boolean {
   }
 }
 
-/** Size of every stored key in bytes, used by the Data settings section. */
+/**
+ * Size of every stored key in bytes, used by the Data settings section.
+ *
+ * localStorage holds UTF-16 code units, so each character costs two bytes; counting the
+ * string length alone halved the reported usage for base64 images.
+ */
 export function estimateUsage(): number {
   if (!persistent) return 0;
-  return Object.keys(window.localStorage)
-    .filter((key) => key.startsWith(STORAGE_NAMESPACE))
-    .reduce((total, key) => total + key.length + (window.localStorage.getItem(key)?.length ?? 0), 0);
+  return (
+    Object.keys(window.localStorage)
+      .filter((key) => key.startsWith(STORAGE_NAMESPACE))
+      .reduce((total, key) => total + key.length + (window.localStorage.getItem(key)?.length ?? 0), 0) * 2
+  );
 }
 
 /**
