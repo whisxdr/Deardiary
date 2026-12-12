@@ -1,7 +1,7 @@
 import { DEFAULT_MOOD, LIMITS, MOODS } from '@/constants';
 import { createIdFrom } from '@/lib/id';
 import { countWords, readingTimeMinutes } from '@/lib';
-import { looksUnsafe, sanitizeEntryHtml } from '@/lib/sanitize';
+import { isSafeImageSrc, looksUnsafe, sanitizeEntryHtml } from '@/lib/sanitize';
 import { clipContent } from '@/lib/contentClip';
 import { sanitizeTags, sanitizeTitle } from '@/lib/validate';
 import type { Entry, Mood } from '@/types';
@@ -90,7 +90,7 @@ export function coerceEntry(raw: Partial<Entry>): Entry {
     isPrivate: Boolean(raw.isPrivate),
     location: typeof raw.location === 'string' ? raw.location.slice(0, LIMITS.locationMaxLength) : undefined,
     images: Array.isArray(raw.images)
-      ? raw.images.filter((src) => typeof src === 'string').slice(0, LIMITS.maxImages)
+      ? raw.images.filter((src) => typeof src === 'string' && isSafeImageSrc(src)).slice(0, LIMITS.maxImages)
       : undefined,
     wordCount: words,
     readingTime: readingTimeMinutes(words),
