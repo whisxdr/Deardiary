@@ -17,9 +17,9 @@ export interface BackupReminderInput {
 /**
  * Whether to nudge for a backup now.
  *
- * Quiet unless every condition holds: there is something to back up, the diary is at
- * least two weeks old, entries changed since the last export, and the user has not
- * snoozed it. A diary that nags every day gets closed, so each condition is deliberate.
+ * Quiet unless every condition holds: there is something to back up, entries changed
+ * since the last export, two weeks passed since the last protection, and the user has
+ * not snoozed it. A diary that nags every day gets closed, so each condition is deliberate.
  */
 export function shouldRemindBackup({ entries, privacy, now }: BackupReminderInput): boolean {
   if (entries.length === 0) return false;
@@ -27,12 +27,14 @@ export function shouldRemindBackup({ entries, privacy, now }: BackupReminderInpu
   const snoozedUntil = privacy.backupReminderSnoozedUntil ? Date.parse(privacy.backupReminderSnoozedUntil) : 0;
   if (snoozedUntil > now) return false;
 
-  const lastBackup = privacy.lastBackupAt ? Date.parse(privacy.lastBackupAt) : 0;
+  const parsedBackup = privacy.lastBackupAt ? Date.parse(privacy.lastBackupAt) : NaN;
+  const lastBackup = Number.isFinite(parsedBackup) ? parsedBackup : null;
   const latestChange = entries.reduce((latest, entry) => Math.max(latest, Date.parse(entry.updatedAt) || 0), 0);
-  if (latestChange <= lastBackup) return false;
+  if (lastBackup !== null && latestChange <= lastBackup) return false;
 
-  // A diary younger than two weeks has nothing worth protecting yet, and a reminder in
-  // the first week is noise exactly when the user is still deciding to stay.
+  // The clock starts at the last backup, or at the first entry when the diary was never
+  // backed up. Measuring from the diary's age instead would nag the day after an export.
   const firstEntry = entries.reduce((earliest, entry) => Math.min(earliest, Date.parse(entry.createdAt) || now), now);
-  return now - firstEntry >= BACKUP_REMIND_AFTER_DAYS * DAY_MS;
+  const clockStart = lastBackup ?? firstEntry;
+  return now - clockStart >= BACKUP_REMIND_AFTER_DAYS * DAY_MS;
 }

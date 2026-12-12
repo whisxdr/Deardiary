@@ -47,6 +47,22 @@ check(
   }) === true,
 );
 check(
+  'a fresh backup stays quiet even after a new entry on an old diary',
+  shouldRemindBackup({
+    entries: [oldEntry],
+    privacy: { ...quiet, lastBackupAt: '2026-11-30T10:00:00.000Z' },
+    now: NOW,
+  }) === false,
+);
+check(
+  'a backup older than two weeks asks again after later edits',
+  shouldRemindBackup({
+    entries: [oldEntry],
+    privacy: { ...quiet, lastBackupAt: '2026-11-27T10:00:00.000Z' },
+    now: NOW,
+  }) === true,
+);
+check(
   'an unparseable backup date does not silence it',
   shouldRemindBackup({ entries: [oldEntry], privacy: { ...quiet, lastBackupAt: 'not a date' }, now: NOW }) === true,
 );
