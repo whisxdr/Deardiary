@@ -1,12 +1,15 @@
 import { useEffect } from 'react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 // Imported from its own module rather than the `@/components/ui` barrel: the barrel also
 // exports Modal, which imports Framer Motion, and this file is in the entry chunk for
 // every route. Going through the barrel pulled the whole animation library into the
 // initial bundle just to mount the toast host.
 import { ToastHost } from '@/components/ui/Toast';
 import { ErrorBoundary } from '@/components/common';
+import { SPEED_INSIGHTS_ENABLED } from '@/constants';
 import { useEntryStore, useSettingsStore } from '@/store';
 import { useStorageWarning } from '@/hooks/useStorageWarning';
+import { redactMeasureUrl } from '@/utils/url';
 
 export interface ProvidersProps {
   children: React.ReactNode;
@@ -28,11 +31,21 @@ export function Providers({ children }: ProvidersProps) {
   useBootstrap();
   // A refused write has to be visible from every page, not just the composer.
   useStorageWarning();
+  // Two gates: the build must allow measuring, and the user must have opted in.
+  const shareDiagnostics = useSettingsStore((state) => state.settings.privacy.shareDiagnostics);
 
   return (
     <ErrorBoundary>
       {children}
       <ToastHost />
+      {SPEED_INSIGHTS_ENABLED && shareDiagnostics ? (
+        <SpeedInsights
+          beforeSend={(event) => {
+            const url = redactMeasureUrl(event.url);
+            return url ? { ...event, url } : null;
+          }}
+        />
+      ) : null}
     </ErrorBoundary>
   );
 }

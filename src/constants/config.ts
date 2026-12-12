@@ -10,6 +10,16 @@ export const APP_CONFIG = {
   repository: 'https://github.com/deardiary/deardiary',
 } as const;
 
+/**
+ * Whether this build may send anonymous page-speed data at all.
+ *
+ * `VITE_ENABLE_SPEED_INSIGHTS` is set only in the Vercel project: the script and its
+ * endpoint are served by Vercel, so a Netlify or local build that loaded it would only
+ * make a failing request. The user's toggle in Settings -> Privacy is the second gate.
+ */
+export const SPEED_INSIGHTS_ENABLED =
+  import.meta.env?.PROD === true && import.meta.env?.VITE_ENABLE_SPEED_INSIGHTS === 'true';
+
 /** Sort options offered by the dashboard toolbar. */
 export const SORT_OPTIONS: SelectOption[] = [
   { value: 'newest', label: 'Newest first' },

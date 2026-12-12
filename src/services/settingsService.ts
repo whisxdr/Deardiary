@@ -12,6 +12,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
   fontSize: 'md',
   privacy: {
     hidePrivateEntries: false,
+    shareDiagnostics: false,
   },
 };
 
@@ -62,6 +63,7 @@ export function coerceSettings(stored: Partial<UserSettings> | null): UserSettin
     fontSize,
     privacy: {
       hidePrivateEntries: bool(raw.privacy?.hidePrivateEntries, DEFAULT_SETTINGS.privacy.hidePrivateEntries),
+      shareDiagnostics: bool(raw.privacy?.shareDiagnostics, DEFAULT_SETTINGS.privacy.shareDiagnostics),
     },
   };
 }

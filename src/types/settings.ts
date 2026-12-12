@@ -13,6 +13,8 @@ export type FontSize = 'sm' | 'md' | 'lg';
  */
 export interface PrivacySettings {
   hidePrivateEntries: boolean;
+  /** Opt-in to anonymous page-speed measurements on the hosted build. */
+  shareDiagnostics: boolean;
 }
 
 /**
