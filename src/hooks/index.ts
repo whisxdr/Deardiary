@@ -10,6 +10,7 @@ export { useIdleSave } from './useIdleSave';
 export { useKeyboard } from './useKeyboard';
 export { useMediaQuery, usePrefersReducedMotion } from './useMediaQuery';
 export { useSaveOnLeave } from './useSaveOnLeave';
+export { useStorageSync } from './useStorageSync';
 export { useStorageWarning } from './useStorageWarning';
 export { useTheme } from './useTheme';
 export { useUpdateEntry } from './useUpdateEntry';

@@ -13,6 +13,8 @@ interface SettingsState {
   /** True once settings have been read from storage. */
   hydrated: boolean;
   hydrate: () => void;
+  /** Re-reads storage after another tab wrote it. Unlike `hydrate`, always re-reads. */
+  refresh: () => void;
   update: (patch: Partial<UserSettings>) => void;
   setTheme: (theme: ThemeName) => void;
   setFontSize: (fontSize: FontSize) => void;
@@ -36,6 +38,12 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   // on each navigation would discard a change whose write failed.
   hydrate: () => {
     if (get().hydrated) return;
+    const settings = loadSettings();
+    applySettingsToDocument(settings);
+    set({ settings, hydrated: true });
+  },
+
+  refresh: () => {
     const settings = loadSettings();
     applySettingsToDocument(settings);
     set({ settings, hydrated: true });
