@@ -11,6 +11,7 @@ import { EmptyState } from '@/components/common';
 export function WriteMissing({ onBack }: { onBack: () => void }) {
   return (
     <EmptyState
+      titleAs="h1"
       title="That page is missing"
       description="The entry you asked for is not in this book. It may have been deleted on another device."
       action={

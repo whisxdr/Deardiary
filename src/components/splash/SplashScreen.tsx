@@ -71,6 +71,9 @@ export function SplashScreen({ onComplete, duration = AUTO_EXIT_MS, oncePerSessi
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="DearDiary opening"
       className={cn(
         'fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-primary-900 px-6',
         leaving ? 'animate-splash-out' : !shellPainted && 'animate-splash-fade',

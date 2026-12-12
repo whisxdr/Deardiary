@@ -8,6 +8,7 @@ import type { Entry } from '@/types';
 export function ReaderMissing({ onBack }: { onBack: () => void }) {
   return (
     <EmptyState
+      titleAs="h1"
       title="That page is missing"
       description="The entry you asked for is not in this book. It may have been deleted."
       action={
