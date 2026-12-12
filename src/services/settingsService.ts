@@ -13,6 +13,9 @@ export const DEFAULT_SETTINGS: UserSettings = {
   privacy: {
     hidePrivateEntries: false,
     shareDiagnostics: false,
+    storagePersisted: false,
+    lastBackupAt: null,
+    backupReminderSnoozedUntil: null,
   },
 };
 
@@ -37,6 +40,11 @@ function text(value: unknown, fallback: string): string {
 /** Keeps a boolean field only when it is a boolean. */
 function bool(value: unknown, fallback: boolean): boolean {
   return typeof value === 'boolean' ? value : fallback;
+}
+
+/** Keeps an ISO timestamp only when it parses, so a bad backup cannot poison the dates. */
+function isoOrNull(value: unknown): string | null {
+  return typeof value === 'string' && !Number.isNaN(Date.parse(value)) ? value : null;
 }
 
 /**
@@ -64,6 +72,9 @@ export function coerceSettings(stored: Partial<UserSettings> | null): UserSettin
     privacy: {
       hidePrivateEntries: bool(raw.privacy?.hidePrivateEntries, DEFAULT_SETTINGS.privacy.hidePrivateEntries),
       shareDiagnostics: bool(raw.privacy?.shareDiagnostics, DEFAULT_SETTINGS.privacy.shareDiagnostics),
+      storagePersisted: bool(raw.privacy?.storagePersisted, DEFAULT_SETTINGS.privacy.storagePersisted),
+      lastBackupAt: isoOrNull(raw.privacy?.lastBackupAt),
+      backupReminderSnoozedUntil: isoOrNull(raw.privacy?.backupReminderSnoozedUntil),
     },
   };
 }
