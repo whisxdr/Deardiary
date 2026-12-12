@@ -14,4 +14,4 @@ export { endOfWeek, startOfWeek } from './week';
 export { stripHtml, textToHtml } from './html';
 export { moodColor, moodLabel, moodMeta } from './mood';
 export { initials, signed, slugify, truncate } from './string';
-export { tagFilterUrl } from './url';
+export { tagFilterUrl, redactMeasureUrl, redactPath } from './url';

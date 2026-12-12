@@ -1,4 +1,5 @@
 import { Toggle } from '@/components/ui';
+import { SPEED_INSIGHTS_ENABLED } from '@/constants';
 import { useSettingsStore } from '@/store';
 
 /** Privacy section: local-only flags for private entries. */
@@ -23,6 +24,14 @@ export function PrivacySection() {
         checked={settings.privacy.hidePrivateEntries}
         onChange={(hidePrivateEntries) => setPrivacy({ hidePrivateEntries })}
       />
+      {SPEED_INSIGHTS_ENABLED ? (
+        <Toggle
+          label="Share anonymous performance data"
+          description="Sends page-speed measurements to Vercel. Never sends entries, moods, tags or search terms."
+          checked={settings.privacy.shareDiagnostics}
+          onChange={(shareDiagnostics) => setPrivacy({ shareDiagnostics })}
+        />
+      ) : null}
       <p className="font-body text-xs text-primary-500 dark:text-primary-300">
         This hides private entries from the app's own screens. It does not encrypt them: anything in this browser's
         storage can still be read by someone with access to this device.

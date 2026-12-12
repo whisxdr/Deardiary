@@ -2,7 +2,7 @@
 
 An offline-first digital diary that feels like opening a leather-bound book. Write entries, pick a mood, tag the day, then read it back as a two-page spread with a real page-flip.
 
-Everything is stored in the browser. No account, no server, no tracking.
+Everything is stored in the browser. No account, no server, no ads, and nothing leaves it unless you export it or opt in to anonymous performance data (see [Data and privacy](#data-and-privacy)).
 
 ## Requirements
 
@@ -126,8 +126,14 @@ grep -rnP "[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}]" src --include=*.ts --include=
 - Export a JSON backup from Settings → Data, and import it back on another device.
 - Single entries export as PDF, Markdown or plain text from the reader.
 - Clearing browser storage deletes the diary, so keep backups.
-- Nothing leaves the browser on its own. The only outbound request is the optional
-  DiceBear avatar fetch, which falls back to local initials when it fails.
+- Nothing leaves the browser on its own. The outbound requests are the optional
+  DiceBear avatar fetch, which falls back to local initials when it fails, and the
+  opt-in page-speed data below.
+- The hosted build can send anonymous page-speed measurements to Vercel Speed Insights.
+  It is off by default, enabled under Settings → Privacy, and never includes entries,
+  moods, tags, search text or entry ids (queries and id-like path segments are stripped
+  before anything is sent). Self-hosted builds stay off unless
+  `VITE_ENABLE_SPEED_INSIGHTS=true` is set at build time.
 
 ## Accessibility
 
