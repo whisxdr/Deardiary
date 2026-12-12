@@ -1,0 +1,16 @@
+{
+  "name": "DearDiary — Every page is your story",
+  "short_name": "DearDiary",
+  "description": "An offline-first digital diary that feels like opening a leather-bound book.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1a0f0a",
+  "theme_color": "#3E2723",
+  "icons": [
+    { "src": "/pwa-64x64.png", "sizes": "64x64", "type": "image/png" },
+    { "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/pwa-512x512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/maskable-icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

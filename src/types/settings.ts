@@ -15,6 +15,12 @@ export interface PrivacySettings {
   hidePrivateEntries: boolean;
   /** Opt-in to anonymous page-speed measurements on the hosted build. */
   shareDiagnostics: boolean;
+  /** Result of the browser's persistent-storage grant; false until requested. */
+  storagePersisted: boolean;
+  /** When the last JSON backup was exported, so the reminder can stay quiet. */
+  lastBackupAt: string | null;
+  /** Set by "Remind me in 7 days"; the reminder stays quiet until this date. */
+  backupReminderSnoozedUntil: string | null;
 }
 
 /**

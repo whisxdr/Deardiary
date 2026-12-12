@@ -126,6 +126,11 @@ grep -rnP "[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}]" src --include=*.ts --include=
 - Export a JSON backup from Settings → Data, and import it back on another device.
 - Single entries export as PDF, Markdown or plain text from the reader.
 - Clearing browser storage deletes the diary, so keep backups.
+- Settings → Data has a **Protect my diary** button that asks the browser to keep the
+  diary instead of evicting it under storage pressure, and shows how much space it uses.
+- A reminder offers a backup when entries changed since the last export. It waits two
+  weeks, stays quiet after a backup, and can be snoozed for a week.
+- The app ships a web manifest and icons, so it can be installed from the browser.
 - Nothing leaves the browser on its own. The outbound requests are the optional
   DiceBear avatar fetch, which falls back to local initials when it fails, and the
   opt-in page-speed data below.

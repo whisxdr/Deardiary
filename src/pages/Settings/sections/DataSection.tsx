@@ -1,11 +1,12 @@
 import { useMemo } from 'react';
 import { Button } from '@/components/ui';
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
-import { exportBackup } from '@/services';
+import { exportBackupNow } from '@/hooks';
 import { estimateUsage, isPersistent } from '@/lib/storage';
 import { formatBytes, formatCount } from '@/lib';
 import { useEntryStore, useSettingsStore } from '@/store';
 import { RestoreDefaultsButton } from './RestoreDefaultsButton';
+import { StorageProtectionRow } from './StorageProtectionRow';
 import { useDataActions } from './useDataActions';
 
 /** Data section: export a backup, import one, or wipe everything. */
@@ -30,6 +31,7 @@ export function DataSection() {
         Data
       </h2>
       <p className="font-body text-xs text-primary-500 dark:text-primary-300">{usageLabel}</p>
+      <StorageProtectionRow />
       <p className="font-body text-xs text-primary-500 dark:text-primary-300">
         A backup contains your saved entries and settings. A draft that has not been published yet is not included.
       </p>
@@ -40,7 +42,7 @@ export function DataSection() {
         </p>
       )}
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" onClick={() => exportBackup(entries)}>
+        <Button variant="outline" onClick={exportBackupNow}>
           Export backup (JSON)
         </Button>
         <Button variant="outline" onClick={() => fileRef.current?.click()}>

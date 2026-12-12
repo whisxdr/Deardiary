@@ -3,12 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
       content="DearDiary - an immersive digital diary that feels like an old leather-bound book."
     />
     <meta name="theme-color" content="#3E2723" />
+    <meta property="og:title" content="DearDiary — Every page is your story" />
+    <meta
+      property="og:description"
+      content="A private, offline-first diary that feels like an old leather-bound book."
+    />
+    <meta property="og:image" content="https://dearmydiary-eight.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="DearDiary book cover with the tagline Every page is your story" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://dearmydiary-eight.vercel.app/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DearDiary — Every page is your story" />
+    <meta
+      name="twitter:description"
+      content="A private, offline-first diary that feels like an old leather-bound book."
+    />
+    <meta name="twitter:image" content="https://dearmydiary-eight.vercel.app/og.png" />
     <!--
       Fonts are self-hosted (see src/styles/fonts.css), so no third-party origin sits in
       the render-blocking path. Only the two faces the opening screen paints are preloaded:
@@ -51,6 +71,17 @@
       }
       html[data-splash='skip'] #splash-shell {
         display: none;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
       }
     </style>
     <script>
@@ -98,6 +129,7 @@
   </head>
   <body>
     <div id="root">
+      <h1 class="sr-only">DearDiary</h1>
       <!--
         Static first frame: the star system, painted before any script runs. It is an
         <img> rather than inline SVG on purpose — the browser counts images towards
@@ -108,6 +140,7 @@
         <img src="/splash-star.svg" alt="" />
       </div>
     </div>
+    <noscript>DearDiary needs JavaScript to run. Your entries stay on your device.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

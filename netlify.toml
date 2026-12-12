@@ -6,7 +6,14 @@
   # Vite 5 requires ^18 || >=20. Pin it so a Netlify default change cannot break the build.
   NODE_VERSION = "22"
 
-# Client-side routing: every path must serve index.html or deep links 404.
+# Client-side routing: every extensionless path must serve index.html or deep links
+# 404. Paths that look like files fall through to the static handler, so a missing
+# asset returns a real 404 instead of the app shell (a soft 404 that hid broken links).
+[[redirects]]
+  from = "/assets/*"
+  to = "/404.html"
+  status = 404
+
 [[redirects]]
   from = "/*"
   to = "/index.html"

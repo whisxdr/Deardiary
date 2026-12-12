@@ -1,4 +1,5 @@
 export { useAutosave } from './useAutosave';
+export { exportBackupNow, useBackupReminder } from './useBackupReminder';
 export { useClickOutside } from './useClickOutside';
 export { useCreateEntry } from './useCreateEntry';
 export { useDeleteEntry } from './useDeleteEntry';

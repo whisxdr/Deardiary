@@ -115,3 +115,42 @@ export function estimateUsage(): number {
     .filter((key) => key.startsWith(STORAGE_NAMESPACE))
     .reduce((total, key) => total + key.length + (window.localStorage.getItem(key)?.length ?? 0), 0);
 }
+
+/**
+ * Asks the browser to keep this site's data instead of evicting it under pressure.
+ *
+ * Returns the grant, which may already exist. Browsers answer differently: Firefox
+ * prompts, Chrome decides quietly from how much the person uses the site. Call it from a
+ * user action, never on load, or the request is likely ignored or denied.
+ */
+export async function requestPersistentStorage(): Promise<boolean> {
+  if (!navigator.storage?.persist) return false;
+  try {
+    if (await navigator.storage.persisted()) return true;
+    return await navigator.storage.persist();
+  } catch {
+    return false;
+  }
+}
+
+/** Whether the browser has already granted persistent storage. */
+export async function hasPersistentStorage(): Promise<boolean> {
+  if (!navigator.storage?.persisted) return false;
+  try {
+    return await navigator.storage.persisted();
+  } catch {
+    return false;
+  }
+}
+
+/** Usage and quota when the browser reports them, so the UI can warn before a save fails. */
+export async function storageEstimate(): Promise<{ usage: number; quota: number } | null> {
+  if (!navigator.storage?.estimate) return null;
+  try {
+    const { usage, quota } = await navigator.storage.estimate();
+    if (typeof usage !== 'number' || typeof quota !== 'number' || quota <= 0) return null;
+    return { usage, quota };
+  } catch {
+    return null;
+  }
+}

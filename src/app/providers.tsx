@@ -8,6 +8,7 @@ import { ToastHost } from '@/components/ui/Toast';
 import { ErrorBoundary } from '@/components/common';
 import { SPEED_INSIGHTS_ENABLED } from '@/constants';
 import { useEntryStore, useSettingsStore } from '@/store';
+import { useBackupReminder } from '@/hooks/useBackupReminder';
 import { useStorageWarning } from '@/hooks/useStorageWarning';
 import { redactMeasureUrl } from '@/utils/url';
 
@@ -31,6 +32,8 @@ export function Providers({ children }: ProvidersProps) {
   useBootstrap();
   // A refused write has to be visible from every page, not just the composer.
   useStorageWarning();
+  // Same reasoning for the backup nudge: it is about the whole diary, not one page.
+  useBackupReminder();
   // Two gates: the build must allow measuring, and the user must have opted in.
   const shareDiagnostics = useSettingsStore((state) => state.settings.privacy.shareDiagnostics);
 
